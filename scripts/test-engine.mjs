@@ -113,7 +113,7 @@ const tree = name => Number(Object.keys(DATA.skills.trees).find(t => DATA.skills
 {
   let n = 0;
   for (const s of SSEngine.SLOTS) if (s !== "talisman") n += Object.keys(DATA.armor[s]).length;
-  ok(n === 3039, `3039 armor pieces with a recipe (${n})`);
+  ok(n === 3074, `3074 armor pieces (${n})`);
   ok(Object.keys(DATA.decos).length === 202, "202 decorations with a recipe");
   ok(Object.keys(DATA.skills.steps).length === 143 && Object.keys(DATA.skills.names).length === 276, "143 ladder rows, 276 activated skills");
   ok(DATA.skills.STEP_AT.join() === "-20,-15,-10,10,15,20,25,30", "the game's steps");

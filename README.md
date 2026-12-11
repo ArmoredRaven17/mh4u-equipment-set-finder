@@ -46,7 +46,7 @@ Plain JavaScript, no build step, served from `docs/`.
   decoration from the ROM bundle's quest, monster and gathering data by `scripts/ranks.mjs`. The assumptions are
   listed at the top of that file and in the build report. Materials with no source there (coins, tickets, shop,
   trade, Expedition and Guild Quest items) do not hold a piece back.
-- Armor and decorations with no recipe in the ROM bundle are left out (35 pieces, 87 decorations).
+- Armor with no recipe in the ROM bundle (35 pieces) is given to the hunter another way: it is searched at every quest level and its materials show as N/A. Decorations with no recipe are left out (87).
 - Relic (excavated) armor and weapons are not part of the search.
 - No limit on the number of active skills has been read from the game; none is applied.
 - "Likeliest" is the chance one appraisal of the best charm for a kind of talisman gives one of that kind. How

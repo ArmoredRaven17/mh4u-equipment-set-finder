@@ -1,16 +1,16 @@
 ROM bundle made 2026-11-24 01:59; exefs/code.decompressed.bin sha256 8a514be42255d72d
-armor pieces: 3039 (ROM entries 3074; 35 with no recipe are left out)
+armor pieces: 3074 (ROM entries 3074; 35 with no recipe: searched at every level, materials N/A)
 decorations: 202 (ROM entries 289; 87 with no recipe are left out)
 trees: 144; ladders: 143; activated skills: 276
 talisman charms: 6
 quests counted: 439; small monsters (counted from each band's first level): 24
-made-when (Caravan / Gathering Hall): every material sourced 1772; some materials without a source 1243; no material sourced 24
+made-when (Caravan / Gathering Hall): every material sourced 1772; some materials without a source 1243; no material sourced 59
 
 -- NOT READ FROM THE GAME --
 the limit on how many skills can be active at once (MAX_ACTIVE is set to 99, so it never applies)
 how likely each charm is to be found: the app orders talismans by the chance one appraisal of the best charm for them gives them
 
--- armor with no recipe in the bundle (35); not used --
+-- armor with no recipe in the bundle (35); searched at every quest level --
 High Metal Helm S
 High Metal Cap S
 GX Escadora Casque
