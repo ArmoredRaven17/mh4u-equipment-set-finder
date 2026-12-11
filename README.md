@@ -1,0 +1,55 @@
+# MH4U Equipment Set Finder
+
+Pick the armor skills you want; the app searches every combination of Monster Hunter 4 Ultimate armor, talismans
+and decorations for sets that activate them. Built on the MH3U Equipment Set Finder (itself built on the MHFU one).
+
+Game data was extracted from the 3DS ROM for the US version.
+
+Every set is totalled a second time by separate code (`docs/engine.js`, through `docs/guard.js`) before it is shown.
+A set that fails that check is dropped, counted in the status line and logged to the console.
+
+## Talismans
+
+The talisman is the sixth part of a set. MH4U has no talisman tables: a talisman is made when a charm is appraised,
+by rules read from the game's code (`docs/talismans.js` describes them; `docs/data/talismans.js` holds each charm's
+skill rows and slot chances). **Talismans** chooses which a search may use:
+
+- **None** no talisman;
+- **Slotted** any talisman, for its slots alone (shown as "Any Talisman" with 1, 2 or 3 slots);
+- **1-Skill** also talismans with one skill;
+- **2-Skill** every talisman;
+- **User** only the talismans you enter (Add a talisman), whatever they are.
+
+Slotted, 1-Skill and 2-Skill use only talismans a charm can give. Each armor combination is listed once, with the likeliest kind of talisman that completes it, or with none
+when none is needed. Pin a talisman (Pin a piece, Talisman) to search with your own.
+
+## Run
+
+    node scripts/dev-server.mjs 8143
+
+Plain JavaScript, no build step, served from `docs/`.
+
+## Data
+
+    node scripts/build-data.mjs       # docs/data/*.js from mh-rom-tools' out/4u
+
+`docs/data/build-report.txt` lists what is assumed, left out or not known.
+
+## Tests
+
+    node scripts/test-engine.mjs        # the checker; talismans.js against a step-by-step simulation of the generator
+    node scripts/test-search.mjs        # solver vs brute force on small tables, then real requests
+
+## Known limits
+
+- Quest-level limits (Caravan 1-10 stars, Gathering Hall 1-7 stars and G1-G3) are worked out per piece and
+  decoration from the ROM bundle's quest, monster and gathering data by `scripts/ranks.mjs`. The assumptions are
+  listed at the top of that file and in the build report. Materials with no source there (coins, tickets, shop,
+  trade, Expedition and Guild Quest items) do not hold a piece back.
+- Armor and decorations with no recipe in the ROM bundle are left out (35 pieces, 87 decorations).
+- Relic (excavated) armor and weapons are not part of the search.
+- No limit on the number of active skills has been read from the game; none is applied.
+- "Likeliest" is the chance one appraisal of the best charm for a kind of talisman gives one of that kind. How
+  often each charm is found is not counted.
+- Talismans offered for their slots alone are ones with a single skill; with negative skills hidden, a set that
+  only some other talisman's spare points would clear is not looked for.

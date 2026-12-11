@@ -1,0 +1,415 @@
+ROM bundle made 2026-11-24 01:59; exefs/code.decompressed.bin sha256 8a514be42255d72d
+armor pieces: 3039 (ROM entries 3074; 35 with no recipe are left out)
+decorations: 202 (ROM entries 289; 87 with no recipe are left out)
+trees: 144; ladders: 143; activated skills: 276
+talisman charms: 6
+quests counted: 439; small monsters (counted from each band's first level): 24
+made-when (Caravan / Gathering Hall): every material sourced 1772; some materials without a source 1243; no material sourced 24
+
+-- NOT READ FROM THE GAME --
+the limit on how many skills can be active at once (MAX_ACTIVE is set to 99, so it never applies)
+how likely each charm is to be found: the app orders talismans by the chance one appraisal of the best charm for them gives them
+
+-- armor with no recipe in the bundle (35); not used --
+High Metal Helm S
+High Metal Cap S
+GX Escadora Casque
+GX Escadora Coif
+GX Dragoncasque X
+GX Dragoncoif X
+Hawkeye Earring
+Amplifeathers
+Craftsman's Specs
+Sword Saint Earring
+Barrage Earring
+High Metal Mail S
+High Metal Vest S
+GX Escadora Armor
+GX Escadora Pizane
+GX Dragonarmor X
+GX Dragonpizane X
+High Metal Vambraces S
+High Metal Guards S
+GX Escadora Arms
+GX Escadora Bands
+GX Dragonarms X
+GX Dragonbands X
+High Metal Tassets S
+High Metal Coat S
+GX Escadora Base
+GX Escadora Tuilles
+GX Dragonbase X
+GX Dragontuilles X
+High Metal Greaves S
+High Metal Leggings S
+GX Escadora Cuisses
+GX Escadora Jambs
+GX Dragoncuisses X
+GX Dragonjambs X
+
+-- decorations with no recipe in the bundle (87); not used --
+Honed Jwl 1
+Honed Jwl 2
+Honed Jwl 3
+True Honed Jwl 3
+Calm Jwl 1
+Calm Jwl 2
+Calm Jwl 3
+True Calm Jwl 3
+Hale Jwl 1
+Hale Jwl 2
+Hale Jwl 3
+True Hale Jwl 3
+Ire Jwl 1
+Ire Jwl 2
+Ire Jwl 3
+True Ire Jwl 3
+Nimble Jwl 1
+True Nimble Jwl 1
+Nimble Jwl 2
+Nimble Jwl 3
+True Nimble Jwl 3
+Hardy Jwl 1
+True Hardy Jwl 1
+Hardy Jwl 2
+Hardy Jwl 3
+True Hardy Jwl 3
+Withdrawn Jwl 1
+Withdrawn Jwl 3
+Impactful Jwl 1
+Impactful Jwl 3
+Intense Jwl 2
+Intense Jwl 3
+Aegis Jwl 2
+Aegis Jwl 3
+Tactful Jwl 2
+Tactful Jwl 3
+Broad Jwl 2
+Broad Jwl 3
+Trove Jwl 1
+True Trove Jwl 1
+Trove Jwl 2
+True Trove Jwl 2
+Trove Jwl 3
+Avid Jwl 1
+True Avid Jwl 1
+Avid Jwl 2
+True Avid Jwl 2
+Avid Jwl 3
+Cutting Jwl 1
+Cutting Jwl 2
+Cutting Jwl 3
+TrueCuttingJwl 3
+Arcane Jwl 1
+Arcane Jwl 2
+Arcane Jwl 3
+True Arcane Jwl 3
+Brawn Jwl 1
+Brawn Jwl 2
+Brawn Jwl 3
+True Brawn Jwl 3
+Supplicant Jwl 1
+Supplicant Jwl 2
+Supplicant Jwl 3
+Furtive Jwl 1
+Furtive Jwl 2
+Furtive Jwl 3
+TrueFurtiveJwl 3
+True Honed Jwl 2
+UltimateHonedJwl3
+True Calm Jwl 2
+UltimateCalmJwl 3
+True Hale Jwl 2
+UltimateHaleJwl 3
+True Ire Jwl 2
+UltimateIreJwl 3
+Withdrawn Jwl 2
+TrueWithdrawnJwl3
+Impactful Jwl 2
+TrueImpactfulJwl3
+TrueIntenseJwl 2
+TrueIntenseJwl 3
+True Aegis Jwl 2
+True Aegis Jwl 3
+TrueTactfulJwl 2
+TrueTactfulJwl 3
+True Broad Jwl 2
+True Broad Jwl 3
+
+-- gathering tables with no listed quest of their rank on that map (5); counted from the first level of the rank --
+Castle Schrade G Rank
+Arena Low Rank
+Slayground Low Rank
+Slayground High Rank
+Slayground G Rank
+
+-- monsters with reward tables but no counted quest (1) --
+Apex Deviljho
+
+-- armor materials with no source in the bundle's quest, monster or gathering data (224); they do not hold a piece back --
+Pinnacle Coin: 44 pieces
+Ancient Fragment: 34 pieces
+Gold Guild Ticket: 34 pieces
+Defense Module: 32 pieces
+Immenseness Ticket S: 32 pieces
+Vermin Coin: 30 pieces
+Butterfly Beetle: 24 pieces
+Great Hornfly: 24 pieces
+Bird Coin: 24 pieces
+Elder Bfly Beetle: 24 pieces
+Great Elder Hornfly: 24 pieces
+Hunter King Coin: 22 pieces
+Velocidrome Hardclaw: 22 pieces
+Legend Coin G: 21 pieces
+Lao-Shan Shell: 20 pieces
+Black Belt Coin G: 20 pieces
+Expert Coin G: 20 pieces
+Flying Coin G: 20 pieces
+Lao-Shan Cortex: 20 pieces
+Lao-Shan Shard: 20 pieces
+Kirin Finehide: 18 pieces
+Crooked Horn: 16 pieces
+Rusted Fragment: 16 pieces
+Flying Coin: 16 pieces
+Goddess's Embrace: 16 pieces
+Silver Guild Ticket: 16 pieces
+Bloodied Ebonhide: 16 pieces
+Ceadeus Strongfur: 16 pieces
+Mohran Rockskin: 16 pieces
+Ceadeus Hide: 16 pieces
+Beast Coin: 16 pieces
+Ceadeus Scale: 16 pieces
+Ace Hunter Coin: 15 pieces
+Basarios Carapace: 14 pieces
+Toad Coin: 14 pieces
+Bumblepumpkin: 14 pieces
+Distorted Fragment: 14 pieces
+Gourmet Voucher: 14 pieces
+Toad Coin G: 13 pieces
+Kut-Ku Scale+: 12 pieces
+Lobster Tail Fan: 12 pieces
+Small Lobstershell: 12 pieces
+Fang Coin: 12 pieces
+Basarios Cortex: 12 pieces
+Kut-Ku Fellwing: 12 pieces
+Blue Kut-Ku Cortex: 12 pieces
+Garuga Cortex: 12 pieces
+Vermin Coin G: 12 pieces
+G.Plesioth Shard: 12 pieces
+Fine G.Plesioth Fin: 12 pieces
+Lifepowder: 12 pieces
+Barroth Shell: 10 pieces
+Uragaan Scute: 10 pieces
+Arzuros Pelt: 10 pieces
+Quester's Ticket: 10 pieces
+Teostra Ticket: 10 pieces
+Kut-Ku Carapace: 10 pieces
+Kirin Azure Horn: 10 pieces
+Kirin Thundertail: 10 pieces
+Kushala Daora Ticket: 10 pieces
+Ceanataur Shell: 10 pieces
+Lavasioth Scale: 10 pieces
+Chameleos Hide+: 10 pieces
+Vespoid Innerwing: 10 pieces
+Agnaktor Carapace: 10 pieces
+Volvidon Carapace: 10 pieces
+Shell Shocker+: 10 pieces
+Gobul Spike+: 10 pieces
+Gobul Hide+: 10 pieces
+Blangonga Pelt+: 10 pieces
+Tsukami Fluid: 10 pieces
+Palico Ticket: 10 pieces
+Studio Pass: 10 pieces
+Uniqlo Ticket: 10 pieces
+Gold Studio Pass: 10 pieces
+Triforce: 10 pieces
+Dalamadur Ticket: 10 pieces
+Gore Magala Ticket: 10 pieces
+Viper & Toad Ticket: 10 pieces
+Oroshi Kirin Ticket: 10 pieces
+Rajang Ticket: 10 pieces
+Alatreon Riptalon: 10 pieces
+Alatreon Mantle: 10 pieces
+Kut-Ku Shard: 10 pieces
+Kut-Ku Luckear: 10 pieces
+Kut-Ku Cortex: 10 pieces
+Kirin Frostlash: 10 pieces
+Lagiacrus Shard: 10 pieces
+Deathly Shocker: 10 pieces
+Lunastra Cortex: 10 pieces
+Agnaktor Cortex: 10 pieces
+Gobul Piel: 10 pieces
+Barroth Cortex: 10 pieces
+Lavasioth Shard: 10 pieces
+Miralis Scale: 10 pieces
+Miralis Smelter: 10 pieces
+Yukumo Ticket: 10 pieces
+Amatsu Carapace: 10 pieces
+Special Pass: 10 pieces
+Hunter's Ticket: 10 pieces
+Deviljho Ticket: 10 pieces
+Amatsu Ticket: 10 pieces
+Crimson Fatalis Ticket: 10 pieces
+Brute Coin G: 9 pieces
+Immenseness Ticket: 9 pieces
+Royal Ludroth Claw: 8 pieces
+Diablos Shell: 8 pieces
+Nibelsnarf Hide: 8 pieces
+Arzuros Shell: 8 pieces
+Nargacuga Blackfur: 8 pieces
+Lunastra Mane: 8 pieces
+Lavasioth Fin: 8 pieces
+Luminous Organ: 8 pieces
+Dragonmoss+: 8 pieces
+G.Rathian Cortex: 8 pieces
+Firegleam Dollop: 8 pieces
+Kirin Azure Peak: 8 pieces
+Dalam Tail Scale+: 8 pieces
+Fatalis Shard: 8 pieces
+Old Fatalis Shard: 8 pieces
+Blue Kut-Ku Shard: 8 pieces
+Nargacuga Blackfur+: 8 pieces
+Deep Dragongem: 8 pieces
+Nibelsnarf Cortex: 8 pieces
+Fine Lavasioth Fin: 8 pieces
+Deific Fang: 8 pieces
+Ancient Dragonmoss: 8 pieces
+Amatsu Webbing: 8 pieces
+Spongy Hide: 8 pieces
+Vivid Feather: 8 pieces
+Alatreon Plate: 8 pieces
+Alatreon Webbing: 8 pieces
+Bronze Guild Ticket: 8 pieces
+Fatalis Cortex: 8 pieces
+Old Fatalis Cortex: 8 pieces
+Garuga Shard: 8 pieces
+Snake Coin G: 8 pieces
+Qurupeco Shard: 8 pieces
+Lao-Shan Claw: 8 pieces
+Mohran Allbrace: 8 pieces
+Meownster Ticket: 8 pieces
+Fake Catalog: 7 pieces
+Plesioth Scale: 6 pieces
+Plesioth Fin: 6 pieces
+Vivid Fluid: 6 pieces
+Amber Tusks+: 6 pieces
+Dragonwood+: 6 pieces
+Brute Coin: 6 pieces
+S.Rathalos Shard: 6 pieces
+Vile Fang: 6 pieces
+Fatalis Hardhorn: 6 pieces
+Old Fatalis Hardhorn: 6 pieces
+Kirin Thunderlash: 6 pieces
+Heavy Amber Tusk: 6 pieces
+Dazzling Fluid: 6 pieces
+Tsukami Fillet: 6 pieces
+Barioth Pelt+: 6 pieces
+Fan Club Invite: 6 pieces
+G.Rathian Shard: 6 pieces
+S.Rath Cortex: 6 pieces
+Garuga Fellwing: 6 pieces
+Barioth Thickfur: 6 pieces
+Ancient Dragonwood: 6 pieces
+Duramboros Mossplate: 6 pieces
+Lunastra Carapace: 6 pieces
+Gaoren Pincer: 6 pieces
+Fatalis Fellwing: 6 pieces
+Old Fatalis Fellwing: 6 pieces
+Duramboros Cortex: 6 pieces
+Barroth Scalp: 4 pieces
+Uragaan Marrow: 4 pieces
+Duramboros Horn: 4 pieces
+Ceanataur Pincer: 4 pieces
+Lao-Shan Horn: 4 pieces
+Strange Beak: 4 pieces
+Agnaktor Fin+: 4 pieces
+Val Habar Ticket: 4 pieces
+Silverpeak Corona: 4 pieces
+Ghoulish Gold Gorer: 4 pieces
+Kirin Ice Peak: 4 pieces
+Fine Agnaktor Fin: 4 pieces
+Lustrous Feather: 4 pieces
+Gobul Surspike: 4 pieces
+Barroth Crown: 4 pieces
+Duramboros Hardhorn: 4 pieces
+Durambolite: 4 pieces
+Lao-Shan Mantle: 4 pieces
+Nargacuga Marrow: 4 pieces
+Chameleos Tail: 4 pieces
+Blangonga Whisker: 4 pieces
+Dalamadur Steel+: 4 pieces
+Platinum Mane: 4 pieces
+Lagiacrus Mantle: 4 pieces
+Nargacuga Mantle: 4 pieces
+Voucher: 4 pieces
+Heavenly Dragongem: 4 pieces
+Nargacuga Cutwing: 4 pieces
+Garuga Lash: 4 pieces
+Nargacuga Cutwing+: 4 pieces
+Lunastra Tail: 4 pieces
+Dire Dragongem: 4 pieces
+Deviljho Flail: 4 pieces
+Dalamadur Ripper: 4 pieces
+Fan Club Certificate: 3 pieces
+Skypiercer: 2 pieces
+Blangonga Fang+: 2 pieces
+Gaoren Thoracic: 2 pieces
+G.Rath Surspike: 2 pieces
+Azure Dragonsphire: 2 pieces
+Fatalis Evil Eye: 2 pieces
+Old Fatalis Souleye: 2 pieces
+Basarios Fellwing: 2 pieces
+Garuga Silverpelt: 2 pieces
+Recruitment Poster: 2 pieces
+Lagiacrus Sapphire: 2 pieces
+Gaoren Claw+: 2 pieces
+Dalamadur Pectus+: 2 pieces
+Dalamadur Glaive+: 2 pieces
+Fan Club Newsletter: 2 pieces
+S.Rath Lash: 2 pieces
+Dalamadur Fanblade+: 2 pieces
+Mega Armorskin: 2 pieces
+Daimyo Coin: 1 pieces
+Hero's Seal: 1 pieces
+
+-- decoration materials with no such source (39); they do not hold a decoration back --
+Palico Ticket: 5 recipes
+Royal Ludroth Claw: 4 recipes
+Uragaan Scute: 4 recipes
+Arzuros Shell: 4 recipes
+Agnaktor Carapace: 3 recipes
+Volvidon Carapace: 3 recipes
+Nargacuga Cutwing: 2 recipes
+Barroth Shell: 2 recipes
+Barroth Scalp: 2 recipes
+Nibelsnarf Hide: 2 recipes
+Alatreon Plate: 2 recipes
+Bumblepumpkin: 2 recipes
+Duramboros Mossplate: 2 recipes
+Diablos Shell: 2 recipes
+Catalyst: 2 recipes
+Arzuros Pelt: 1 recipes
+Agnaktor Fin+: 1 recipes
+Demondrug: 1 recipes
+Mega Demondrug: 1 recipes
+Armorskin: 1 recipes
+Mega Armorskin: 1 recipes
+Lifepowder: 1 recipes
+Vivid Feather: 1 recipes
+Book of Combos 1: 1 recipes
+Mega Dash Juice: 1 recipes
+Nargacuga Blackfur: 1 recipes
+Shock Trap: 1 recipes
+Barioth Pelt+: 1 recipes
+Binoculars: 1 recipes
+Skypiercer: 1 recipes
+Kirin Azure Horn: 1 recipes
+Plesioth Scale: 1 recipes
+Blangonga Pelt+: 1 recipes
+Butterfly Beetle: 1 recipes
+Chameleos Hide+: 1 recipes
+Barrel Bomb L+: 1 recipes
+Uragaan Marrow: 1 recipes
+Spongy Hide: 1 recipes
+Vespoid Razorwing: 1 recipes
+
