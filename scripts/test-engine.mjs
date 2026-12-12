@@ -2,7 +2,7 @@
 //   node scripts/test-engine.mjs
 import { DATA, SSEngine, makeSkills, simulate, ok, done } from "./load.mjs";
 
-import { region, encode, withTop } from "./ranks.mjs";
+import { region, encode, withTop, all, same, madeWhen, suffixFloor, ANYWHERE } from "./ranks.mjs";
 const A = (vm, gm) => encode(withTop(region(vm, gm))); // made from Caravan level vm or Gathering Hall level gm
 // ---- made-up tables: every rule in isolation --------------------------
 const T = {
@@ -78,6 +78,35 @@ const Q = o => Object.assign({ want: [], cls: 1, gender: 2, weaponSlots: 0, vill
   ok(!SSEngine.verify(j, Q({ weaponSlots: 3, village: 7, port: 8 }), T).ok && SSEngine.verify(j, Q({ weaponSlots: 3, village: 8, port: 0 }), T).ok, "village star limit on a decoration");
   const u = { weapon: { slots: 0, decos: [] }, pieces: { head: P(2), chest: null, arms: null, waist: null, legs: null } };
   ok(SSEngine.verify(u, Q({ cls: 2 }), T).ok && !SSEngine.verify(u, Q({ cls: 2, port: 7 }), T).ok, "rank limit on a G piece");
+}
+{ // armor that cannot be made at the smithy (x): left out when the query says so, a pin exempt
+  const TX = { skills: T.skills, decos: T.decos, armor: Object.assign({}, T.armor, { head: { 1: Object.assign({}, T.armor.head[1], { x: 1 }) } }) };
+  const h = { weapon: { slots: 0, decos: [] }, pieces: { head: P(1), chest: P(1), arms: null, waist: null, legs: null } };
+  ok(SSEngine.verify(h, Q({}), TX).ok && SSEngine.verify(h, Q({ uncraftable: true }), TX).ok, "an uncraftable piece passes by default and with the option on");
+  ok(!SSEngine.verify(h, Q({ uncraftable: false }), TX).ok, "an uncraftable piece fails with the option off");
+  ok(SSEngine.verify(h, Q({ uncraftable: false, pins: { head: 1 } }), TX).ok, "a pinned uncraftable piece passes with the option off");
+  ok(SSEngine.verify(h, Q({ uncraftable: false }), T).ok, "a piece with a recipe is untouched by the option");
+}
+{ // the suffix floor of an uncertain piece (ranks.mjs, madeWhen)
+  const known = new Map([["early", region(2, 1)], ["late", region(8, 6)]]);
+  const of = names => { let a = ANYWHERE; const unknown = []; for (const n of names) { const r = known.get(n); if (r) a = all(a, r); else unknown.push(n); } return { a, unknown }; };
+  const open = (m, v, p) => p >= withTop(m.a)[v];
+  const s = madeWhen("Foo Helm S", ["early", "coin"], of);
+  ok(s.uncertain && !open(s, 5, 3) && open(s, 6, 0) && open(s, 0, 4), "an uncertain S piece: Caravan 6 or Gathering Hall 4");
+  const x = madeWhen("Foo Helm X", ["early", "coin"], of), z = madeWhen("Foo Helm Z", ["coin"], of);
+  ok(x.uncertain && !open(x, 9, 7) && open(x, 10, 0) && open(x, 0, 8), "an uncertain X piece: Caravan 10 or G1");
+  ok(z.uncertain && !open(z, 9, 7) && open(z, 10, 0) && open(z, 0, 8), "an uncertain Z piece: Caravan 10 or G1");
+  const b = madeWhen("Foo Helm", ["coin"], of);
+  ok(b.uncertain && !open(b, 0, 0) && open(b, 1, 0) && open(b, 0, 1), "an uncertain base piece: Caravan 1 or Gathering Hall 1");
+  const l = madeWhen("Foo Helm S", ["late", "coin"], of);
+  ok(!open(l, 7, 5) && open(l, 8, 0) && open(l, 0, 6), "the floor never opens a piece before its sourced materials");
+  for (const n of ["Foo Helm S", "Foo Helm X", "Foo Helm"]) {
+    const f = madeWhen(n, ["early"], of);
+    ok(!f.uncertain && same(f.a, known.get("early")) && open(f, 2, 0) && open(f, 0, 1), `${n}: fully sourced, its level is its materials'`);
+  }
+  const none = madeWhen("Foo Helm X", [], of);
+  ok(!none.uncertain && open(none, 0, 0), "a piece with no recipe is not floored");
+  for (const n of ["EX Foo Helm", "GX Foo Helm", "Foo Helm U", "Foo Helm EX", "Foo HelmS", "Foo Helm s"]) ok(same(suffixFloor(n), suffixFloor("Foo")), `${n}: no other suffix or prefix is read`);
 }
 
 { // the ladder's steps and the first total that gives each skill

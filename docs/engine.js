@@ -111,6 +111,8 @@
   //   talismans: "none" | "slots" a stand-in for any talisman with that many slots |
   //     "one" also talismans with one skill | "two" any talisman a charm can give |
   //     "user" only the hunter's own, mine: [ids],
+  //   uncraftable: false leaves out armor with no smithy recipe (a piece's x);
+  //     anything else searches it,
   //   noNegative: bool, pins: { slot: id }, exclude: ["slot-id", ...],
   //   owned: null | { armor: { slot: [ids] }, decos: { itemId: count } },
   // }
@@ -160,6 +162,7 @@
       // A talisman's `a` is that of the charms that give it (talismans.js).
       // The hunter's own talismans are theirs whatever the level.
       if (!(slot === "talisman" && query.talismans === "user") && !unlocked(a.a)) fails.push(`${a.n}: above the rank limit.`);
+      if (a.x && query.uncraftable === false) fails.push(`${a.n}: cannot be made at the smithy.`);
       if (query.owned && !(query.owned.armor[slot] || []).includes(p.id)) fails.push(`${a.n}: not owned.`);
     }
     for (const id of Object.keys(used))

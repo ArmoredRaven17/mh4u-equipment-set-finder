@@ -48,6 +48,9 @@
       if (!fits(a)) continue;
       if (excluded.has(`${slot}-${id}`)) continue;
       if (!unlocked(a.a, query)) continue;
+      // Armor that cannot be made at the smithy (x: no recipe) is left out
+      // when the query says so; a pinned piece never gets here.
+      if (a.x && query.uncraftable === false) continue;
       if (owned && !owned.has(id)) continue;
       out.push(id);
     }

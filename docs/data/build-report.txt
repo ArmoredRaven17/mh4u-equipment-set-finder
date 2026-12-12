@@ -3,8 +3,8 @@ armor pieces: 3074 (ROM entries 3074; 35 with no recipe: searched at every level
 decorations: 202 (ROM entries 289; 87 with no recipe are left out)
 trees: 144; ladders: 143; activated skills: 276
 talisman charms: 6
-quests counted: 439; small monsters (counted from each band's first level): 24
-made-when (Caravan / Gathering Hall): every material sourced 1772; some materials without a source 1243; no material sourced 59
+quests counted: 455 (16 of them Arena quests, rewards only); small monsters (counted from each band's first level): 24
+made-when (Caravan / Gathering Hall): every material sourced 1925; some materials without a source 1091; no material sourced 58
 
 -- NOT READ FROM THE GAME --
 the limit on how many skills can be active at once (MAX_ACTIVE is set to 99, so it never applies)
@@ -19,7 +19,98 @@ Distorted Charm: Caravan -, Gathering Hall 10 (held: not in the data)
 Enduring Charm: Caravan 10, Gathering Hall 8
 Graven Charm: Caravan -, Gathering Hall 10 (held: not in the data)
 
--- armor with no recipe in the bundle (35); searched at every quest level --
+-- ARENA QUESTS --
+The owner, 2026-12-11, on Arena coins: "There might be a quest level value we can use potentially". An Arena quest's rewards count from the Gathering Hall level equal to the quest's own star level; that the Arena opens with the Gathering Hall's stars was not read from the game. Rewards only (the reward rows and the guaranteed one): an Arena quest does not open its monsters' carve or break tables or its map's gathering. Training and Expedition quests are not counted. This is applied before the suffix floor below.
+Arena quests counted: 16
+materials (of anything) with a source only because of them: 19
+Bird Coin
+Pinnacle Coin
+Beast Coin
+Vermin Coin
+Toad Coin
+Hunter King Coin
+Flying Coin
+Fang Coin
+Brute Coin
+Ace Hunter Coin
+Daimyo Coin
+Toad Coin G
+Black Belt Coin G
+Snake Coin G
+Vermin Coin G
+Expert Coin G
+Flying Coin G
+Brute Coin G
+Legend Coin G
+materials already sourced that they open earlier: 0
+armor materials among the newly sourced: 19
+Bird Coin
+Pinnacle Coin
+Beast Coin
+Vermin Coin
+Toad Coin
+Hunter King Coin
+Flying Coin
+Fang Coin
+Brute Coin
+Ace Hunter Coin
+Daimyo Coin
+Toad Coin G
+Black Belt Coin G
+Snake Coin G
+Vermin Coin G
+Expert Coin G
+Flying Coin G
+Brute Coin G
+Legend Coin G
+armor pieces whose level this alone changed (before the suffix floor): 156
+charm levels changed by it: 0 (the build stops if one would)
+
+-- UNCERTAIN ARMOR: THE SUFFIX FLOOR --
+The owner, 2026-12-11: "If we are uncertain, we can fallback to their suffix, set them to the minimal level for each rank." and "a lot of the time anything like Jaggi is Low Rank, Jaggi S is High rank, and Jaggi X is G Rank"; but "Some armors are not in Low Rank, so sometimes you have like Nerscylla and Nerscylla X ... And then some armors are only G Rank like Neset". So: a piece that has a recipe and at least one material with no known source is uncertain, and is held to its sourced materials AND to the first level of the rank its name's suffix stands for: a name ending " S" High Rank (Caravan 6 or Gathering Hall 4), ending " X" or " Z" G Rank (Caravan 10 or Gathering Hall G1), any other name Low Rank (Caravan 1 or Gathering Hall 1: a base name proves nothing, so this only keeps the piece out with both levels at None). No other suffix or prefix is read. A piece whose materials all have a source keeps its worked-out level; a piece with no recipe is searched at every level; decorations are not floored (no decoration's name ends " S", " X" or " Z"). With both tracks finished every piece is searched.
+uncertain pieces: 1114 (by suffix: S 44, X/Z 336, other 734)
+pieces whose level changed because of the floor: 39 (S 4, X/Z 22, other 13); old -> new, the first level on each track alone (any level = also with both at None), then the made-when string
+Yaksha Mask (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Carnage Helm (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+EX Kirin Horn U (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+EX Kirin Crest U (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Kirin Horn Z (head): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kirin Crest Z (head): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+EX Auroros Helm (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+EX Borealis Crown (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+EX Genesis Headpiece (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+EX Glyph Crown (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Acorn Helm (head): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Kut-Ku Mail S (chest): Caravan 5 / Gathering Hall - [cc333000000] -> Caravan 6 / Gathering Hall - [cc444400000]
+Kut-Ku Vest S (chest): Caravan 5 / Gathering Hall - [cc333000000] -> Caravan 6 / Gathering Hall - [cc444400000]
+Kut-Ku Mail X (chest): Caravan 6 / Gathering Hall 5 [55555500000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Vest X (chest): Caravan 6 / Gathering Hall 5 [55555500000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Garuga Mail X (chest): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Garuga Vest X (chest): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Vambraces S (arms): Caravan 2 / Gathering Hall - [cc000000000] -> Caravan 6 / Gathering Hall - [cc444400000]
+Kut-Ku Guards S (arms): Caravan 2 / Gathering Hall - [cc000000000] -> Caravan 6 / Gathering Hall - [cc444400000]
+Kut-Ku Vambraces X (arms): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Guards X (arms): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kirin Longarms Z (arms): Caravan 6 / Gathering Hall 7 [77777700000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kirin Gloves Z (arms): Caravan 6 / Gathering Hall 7 [77777700000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Yaksha Coil (waist): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Carnage Wrap (waist): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Velociprey Tassets X (waist): Caravan 6 / Gathering Hall 5 [55555500000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Velociprey Coat X (waist): Caravan 6 / Gathering Hall 5 [55555500000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Rebellion Coil X (waist): Caravan - / Gathering Hall 7 [77777777777] -> Caravan - / Gathering Hall 8 [88888888887]
+Riot Coat X (waist): Caravan - / Gathering Hall 7 [77777777777] -> Caravan - / Gathering Hall 8 [88888888887]
+Dragonbarbs X (waist): Caravan 8 / Gathering Hall 5 [55555555000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Dragonsheath X (waist): Caravan 8 / Gathering Hall 5 [55555555000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+GX Esurient Base (waist): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+GX Esurient Tuilles (waist): any level [00000000000] -> Caravan 1 / Gathering Hall 1 [10000000000]
+Dragonfeet X (legs): Caravan 8 / Gathering Hall 5 [55555555000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Dragonlegs X (legs): Caravan 8 / Gathering Hall 5 [55555555000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Greaves X (legs): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Leggings X (legs): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Greaves Z (legs): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+Kut-Ku Leggings Z (legs): any level [00000000000] -> Caravan 10 / Gathering Hall 8 [88888888880]
+
+-- armor with no recipe in the bundle (35); searched at every quest level unless "Uncraftable armor" is off --
 High Metal Helm S
 High Metal Cap S
 GX Escadora Casque
@@ -155,55 +246,40 @@ Slayground G Rank
 -- monsters with reward tables but no counted quest (1) --
 Apex Deviljho
 
--- armor materials with no source in the bundle's quest, monster or gathering data (224); they do not hold a piece back --
-Pinnacle Coin: 44 pieces
+-- armor materials with no source in the bundle's quest, monster or gathering data (205); a piece with one is uncertain (the suffix floor above) --
 Ancient Fragment: 34 pieces
 Gold Guild Ticket: 34 pieces
 Defense Module: 32 pieces
 Immenseness Ticket S: 32 pieces
-Vermin Coin: 30 pieces
 Butterfly Beetle: 24 pieces
 Great Hornfly: 24 pieces
-Bird Coin: 24 pieces
 Elder Bfly Beetle: 24 pieces
 Great Elder Hornfly: 24 pieces
-Hunter King Coin: 22 pieces
 Velocidrome Hardclaw: 22 pieces
-Legend Coin G: 21 pieces
 Lao-Shan Shell: 20 pieces
-Black Belt Coin G: 20 pieces
-Expert Coin G: 20 pieces
-Flying Coin G: 20 pieces
 Lao-Shan Cortex: 20 pieces
 Lao-Shan Shard: 20 pieces
 Kirin Finehide: 18 pieces
 Crooked Horn: 16 pieces
 Rusted Fragment: 16 pieces
-Flying Coin: 16 pieces
 Goddess's Embrace: 16 pieces
 Silver Guild Ticket: 16 pieces
 Bloodied Ebonhide: 16 pieces
 Ceadeus Strongfur: 16 pieces
 Mohran Rockskin: 16 pieces
 Ceadeus Hide: 16 pieces
-Beast Coin: 16 pieces
 Ceadeus Scale: 16 pieces
-Ace Hunter Coin: 15 pieces
 Basarios Carapace: 14 pieces
-Toad Coin: 14 pieces
 Bumblepumpkin: 14 pieces
 Distorted Fragment: 14 pieces
 Gourmet Voucher: 14 pieces
-Toad Coin G: 13 pieces
 Kut-Ku Scale+: 12 pieces
 Lobster Tail Fan: 12 pieces
 Small Lobstershell: 12 pieces
-Fang Coin: 12 pieces
 Basarios Cortex: 12 pieces
 Kut-Ku Fellwing: 12 pieces
 Blue Kut-Ku Cortex: 12 pieces
 Garuga Cortex: 12 pieces
-Vermin Coin G: 12 pieces
 G.Plesioth Shard: 12 pieces
 Fine G.Plesioth Fin: 12 pieces
 Lifepowder: 12 pieces
@@ -259,7 +335,6 @@ Hunter's Ticket: 10 pieces
 Deviljho Ticket: 10 pieces
 Amatsu Ticket: 10 pieces
 Crimson Fatalis Ticket: 10 pieces
-Brute Coin G: 9 pieces
 Immenseness Ticket: 9 pieces
 Royal Ludroth Claw: 8 pieces
 Diablos Shell: 8 pieces
@@ -292,7 +367,6 @@ Bronze Guild Ticket: 8 pieces
 Fatalis Cortex: 8 pieces
 Old Fatalis Cortex: 8 pieces
 Garuga Shard: 8 pieces
-Snake Coin G: 8 pieces
 Qurupeco Shard: 8 pieces
 Lao-Shan Claw: 8 pieces
 Mohran Allbrace: 8 pieces
@@ -303,7 +377,6 @@ Plesioth Fin: 6 pieces
 Vivid Fluid: 6 pieces
 Amber Tusks+: 6 pieces
 Dragonwood+: 6 pieces
-Brute Coin: 6 pieces
 S.Rathalos Shard: 6 pieces
 Vile Fang: 6 pieces
 Fatalis Hardhorn: 6 pieces
@@ -378,7 +451,6 @@ Fan Club Newsletter: 2 pieces
 S.Rath Lash: 2 pieces
 Dalamadur Fanblade+: 2 pieces
 Mega Armorskin: 2 pieces
-Daimyo Coin: 1 pieces
 Hero's Seal: 1 pieces
 
 -- decoration materials with no such source (39); they do not hold a decoration back --
