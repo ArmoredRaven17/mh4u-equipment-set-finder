@@ -360,7 +360,7 @@
   let worker = null;
   let extraMore = 0; // sets the Extra Skills search finds that are not in this list (0 until counted)
   function startWorker() {
-    worker = new Worker("search-worker.js?v=2");
+    worker = new Worker("search-worker.js?v=3");
     worker.onmessage = e => {
       const msg = e.data;
       if (msg.type === "count") { if (!running) { const have = new Set(results.map(r => SSGuard.keyOf(r.build))); extraMore = msg.keys.filter(k => !have.has(k)).length; renderStatus(); } return; }

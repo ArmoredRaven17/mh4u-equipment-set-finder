@@ -173,6 +173,7 @@ const tree = name => Number(Object.keys(DATA.skills.trees).find(t => DATA.skills
   const wantSets = [[tree("Handicraft"), tree("Attack")], [tree("Hearing")], [tree("Expert"), tree("Tenderizer"), tree("Sharpness")]];
   const kinds = wantSets.map(() => new Map()); // "v|slots" -> chance per charm
   const members = new Set();
+  const givenBy = new Map(); // talisman id -> the charms the simulation gets it from, one bit each
   let seed = 12345;
   const rnd = n => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed % n; };
   let compared = 0, wrong = 0, outside = 0, wrongOut = 0, total = 0;
@@ -206,6 +207,7 @@ const tree = name => Number(Object.keys(DATA.skills.trees).find(t => DATA.skills
         e[k] += w;
       });
       members.add(id);
+      givenBy.set(id, (givenBy.get(id) || 0) | (1 << k));
     }
   });
   ok(wrong === 0, `chances(): ${wrong} of ${compared} sampled talismans differ from the simulation`);
@@ -243,6 +245,64 @@ const tree = name => Number(Object.keys(DATA.skills.trees).find(t => DATA.skills
     ok(badMember === 0, `groups(): ${badMember} members that are not of their group`);
     ok(seen.size === groups.length && [...kinds[j].keys()].every(key => seen.has(key)), `groups(): ${groups.length} groups, the simulation has ${kinds[j].size} kinds`);
   });
+  // ---- talisman levels: a talisman is searched once a charm that can turn into it can be got ----
+  const CH = globalThis.SS_CHARMS;
+  ok(CH.names.join() === "Mystery Charm,Shining Charm,Timeworn Charm,Distorted Charm,Enduring Charm,Graven Charm" && CH.names.join() === TAL.charms.join()
+    && CH.a.join() === "22200000000,44444400000,55555500000,aaaaaaaaaaa,88888888880,aaaaaaaaaaa" && TAL.levels === CH.a,
+    "charm levels: Mystery Caravan 3 / Hall 2, Shining 6 / 4, Timeworn 6 / 5, Enduring 10 / G1, Distorted and Graven G3 only");
+  // the least digit at each Caravan level, over the charms of a mask — written apart from talismans.js
+  const least = mask => { let a = null; CH.a.forEach((s, k) => { if (mask >> k & 1) a = a === null ? s : s.split("").map((c, i) => (parseInt(c, 13) < parseInt(a[i], 13) ? c : a[i])).join(""); }); return a; };
+  {
+    const ids = [...givenBy.keys()];
+    let bad = 0, n = 0;
+    for (let i = 0; i < 20000; i++) {
+      const id = ids[rnd(ids.length)], a = DATA.armor.talisman[id], mask = givenBy.get(id);
+      n++;
+      if (a.a !== least(mask) || a.ch.join() !== CH.names.filter((_, k) => mask >> k & 1).join()) bad++;
+    }
+    ok(bad === 0, `talisman levels: ${bad} of ${n} sampled talismans are not available exactly where a charm that gives them is`);
+  }
+  const P5 = id => ({ id, decos: [] });
+  const withTal = id => ({ weapon: { slots: 0, decos: [] }, pieces: { head: null, chest: null, arms: null, waist: null, legs: null, talisman: P5(id) } });
+  const Q5 = o => Object.assign({ want: [], cls: 1, gender: 1, weaponSlots: 0, village: 10, port: 10, talismans: "two", noNegative: false, pins: {}, exclude: [], owned: null }, o);
+  const passes = (id, o) => SSEngine.verify(withTal(id), Q5(o), DATA).ok;
+  const onlyFrom = k => { for (const [id, mask] of givenBy) if (mask === 1 << k) return id; return null; };
+  const myst = onlyFrom(0), dist = onlyFrom(3), grav = onlyFrom(5), endu = onlyFrom(4);
+  ok(myst != null && dist != null && grav != null && endu != null, "a talisman only a Mystery, only a Distorted, only an Enduring and only a Graven Charm gives");
+  ok(DATA.armor.talisman[myst].a === CH.a[0] && DATA.armor.talisman[dist].a === CH.a[3] && DATA.armor.talisman[grav].a === CH.a[5], "their levels are their charm's");
+  ok(passes(myst, { village: 3, port: 0 }) && passes(myst, { village: 0, port: 2 }) && !passes(myst, { village: 2, port: 1 }), "a Mystery Charm talisman: Caravan 3 stars or Gathering Hall 2 stars");
+  ok(!passes(endu, { village: 9, port: 7 }) && passes(endu, { village: 10, port: 0 }) && passes(endu, { village: 0, port: 8 }), "an Enduring Charm talisman: Caravan 10 stars or G1");
+  ok(!passes(dist, { village: 10, port: 9 }) && passes(dist, { village: 0, port: 10 }) && !passes(grav, { village: 10, port: 9 }) && passes(grav, { village: 0, port: 10 }),
+    "a Distorted or Graven Charm talisman: locked at G2 whatever the Caravan level, open at G3");
+  ok(passes(grav, { village: 1, port: 0, talismans: "user", mine: [grav] }) && SSEngine.verify(withTal(grav), Q5({ village: 1, port: 0, talismans: "none", pins: { talisman: grav } }), DATA).ok,
+    "the hunter's own talisman, entered or pinned, is theirs at any level");
+  for (let s = 1; s <= 3; s++) {
+    let mask = 0;
+    for (const [id, m] of givenBy) if (id % 4 === s) mask |= m;
+    const id = TAL.pack([], s);
+    ok(mask > 0 && DATA.armor.talisman[id].a === least(mask), `the stand-in with ${s} slot(s) follows the first charm that gives such a talisman`);
+    ok(!passes(id, { village: 2, port: 1 }) && passes(id, { village: 10, port: 10 }), `the stand-in with ${s} slot(s): not before any charm`);
+  }
+  // groups(): with some charms shut, only the open ones' talismans and chances
+  const isStand = grp => grp.members.length === 1 && TAL.unpack(grp.members[0]).sk.length === 0;
+  for (const openMask of [0b000001, 0b000111, 0b010111, 0b101000, 0]) {
+    const open = RULES.charms.map((_, k) => !!(openMask >> k & 1));
+    wantSets.forEach((trees, j) => {
+      const all = TAL.groups(trees, null, 30, "two", open);
+      const groups = all.filter(grp => !isStand(grp)), stands = all.filter(isStand);
+      const want = [...kinds[j]].filter(([, e]) => e.some((w, k) => open[k] && w > 0));
+      let badW = 0, badMember = 0;
+      for (const grp of groups) {
+        const e = kinds[j].get(grp.v.join(",") + "|" + grp.slots);
+        if (!e || Math.abs(Math.max(0, ...e.filter((_, k) => open[k])) - grp.w) > 1e-9) badW++;
+        for (const id of grp.members) if (!(givenBy.get(id) & openMask)) badMember++;
+      }
+      ok(badW === 0 && badMember === 0 && groups.length === want.length, `groups() with charms ${openMask.toString(2)} open: ${groups.length} groups for ${want.length} kinds, ${badW} wrong chances, ${badMember} members no open charm gives`);
+      let standsWant = 0;
+      for (let s = 1; s <= 3; s++) { let m = 0; for (const [id, x] of givenBy) if (id % 4 === s) m |= x; if (m & openMask) standsWant++; }
+      ok(stands.length === standsWant && stands.every(grp => DATA.armor.talisman[grp.members[0]].ch.some(n => open[CH.names.indexOf(n)])), `groups() with charms ${openMask.toString(2)} open: ${stands.length} stand-ins`);
+    });
+  }
   console.log(`  talismans: ${total} talisman-and-charm pairs simulated, ${members.size} different talismans`);
 }
 done("test-engine");

@@ -8,6 +8,7 @@
 //                         gathering.json — read from the US game. The source
 //                         of every piece, slot count, skill point, skill
 //                         step and talisman rule in the app.
+//   Two charms' quest levels are not in it: see CHARM_HELD below.
 //
 // CHECKS (any failure stops the build, nothing is written)
 //   - every tree but Torso Up has a ladder on the game's steps, and every
@@ -15,10 +16,11 @@
 //   - every piece, decoration and talisman row names trees the bundle has;
 //   - a Torso Up piece has no other skill;
 //   - every talisman slot row adds up to 100 and every skill row has a
-//     positive top.
+//     positive top;
+//   - every charm has a source (ranks.mjs) or is one of the two held ones.
 // The report (docs/data/build-report.txt) lists what is assumed or unknown.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { buildRanks, encode, withTop, firstVillage, firstPort, any, NOWHERE } from "./ranks.mjs";
+import { buildRanks, encode, withTop, firstVillage, firstPort, any, region, GMAX, NOWHERE } from "./ranks.mjs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -187,6 +189,25 @@ for (const c of romTalismans) {
   talismans.charms.push({ n: norm(c.name), s1: rows(c.skill1), c2: c.skill2Chance, s2: rows(c.skill2), slots: c.slots });
 }
 
+// From which quest level each charm can be got (ranks.mjs, by the charm
+// item's own name): a talisman is searched once a charm that can turn into
+// it is available. A charm with no source stops the build, but for the two
+// below, which the bundle cannot place:
+//   the owner, 2026-12-11: "Not g rank, its the rank beyond g rank really..
+//   Level 140 guild quests."
+// Guild Quests are not in the bundle and the page has no level past
+// Gathering Hall G3, so they are held to G3, on that track alone.
+const CHARM_HELD = { "Distorted Charm": region(0, GMAX), "Graven Charm": region(0, GMAX) };
+const charms = { names: [], a: [] };
+const charmRows = [];
+for (const c of talismans.charms) {
+  const r = ranks.regions.get(c.n) || CHARM_HELD[c.n];
+  if (!r) { errors.push(`${c.n}: no source found for the charm`); continue; }
+  const top = withTop(r);
+  charms.names.push(c.n); charms.a.push(encode(top));
+  charmRows.push(`${c.n}: Caravan ${firstVillage(top) || "-"}, Gathering Hall ${firstPort(top) || "-"}${ranks.regions.get(c.n) ? "" : " (held: not in the data)"}`);
+}
+
 // ---- materials --------------------------------------------------------
 // What each piece is made from at the smithy: materials[part][id] is a flat
 // list of item index, quantity, item index, quantity ...; items[] holds the
@@ -225,6 +246,10 @@ report.unshift(
   "-- NOT READ FROM THE GAME --",
   "the limit on how many skills can be active at once (MAX_ACTIVE is set to 99, so it never applies)",
   "how likely each charm is to be found: the app orders talismans by the chance one appraisal of the best charm for them gives them",
+  "Distorted and Graven Charms come from level 140 Guild Quests, which are not in the data: they are held to Gathering Hall G3",
+  "",
+  "-- the first level each charm is found at on one track alone (- = not on that track alone; Gathering Hall 8-10 = G1-G3) --",
+  ...charmRows,
   "",
   `-- armor with no recipe in the bundle (${noRecipe.length}); searched at every quest level --`,
   ...noRecipe,
@@ -257,6 +282,7 @@ emit("armor.js", "SS_ARMOR", armor);
 emit("decos.js", "SS_DECOS", decos);
 emit("materials.js", "SS_MATERIALS", materials);
 emit("talismans.js", "SS_TALISMAN_RULES", talismans);
+emit("charms.js", "SS_CHARMS", charms);
 writeFileSync(join(OUT, "build-report.txt"), report.join("\n") + "\n");
 console.log(report.slice(0, 7).join("\n"));
 console.log(`written to ${OUT}`);

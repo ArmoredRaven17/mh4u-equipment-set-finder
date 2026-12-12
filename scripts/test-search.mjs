@@ -65,10 +65,21 @@ function makeTables(R, maxActive) {
     for (let i = 0; i < 21; i++) { const r = [0, 0, 0, 0], x = R.int(0, 3); if (R.chance(0.15)) { const y = R.int(0, 3); r[x] += 60; r[y] += 40; } else r[x] = 100; slots.push(r); }
     rules.charms.push({ n: "charm" + k, s1, c2: s2.length ? R.pick([30, 100]) : 0, s2, slots });
   }
-  const talismans = SSTalisman.make(rules, skills);
+  // Each charm is found from some made-up quest level on.
+  const levels = rules.charms.map(() => R.pick(MASKS));
+  const talismans = SSTalisman.make(rules, skills, levels);
   armor.talisman = talismans.table;
   // Every talisman the rules give, from the simulation (load.mjs), not from talismans.js.
-  const talIds = [...new Set(rules.charms.flatMap(c => [...simulate(c, talismans.pack).keys()]))].sort((x, y) => x - y);
+  const sims = rules.charms.map(c => simulate(c, talismans.pack));
+  const talIds = [...new Set(sims.flatMap(m => [...m.keys()]))].sort((x, y) => x - y);
+  // A talisman is available where any charm that gives it is; the stand-in
+  // for "any talisman with that many slots" where any such talisman is.
+  const least = list => list.reduce((a, s) => Array.from(a, (c, i) => (parseInt(c, 13) <= parseInt(s[i], 13) ? c : s[i])).join(""));
+  for (const id of talIds) ok(armor.talisman[id].a === least(levels.filter((_, k) => sims[k].has(id))), `talisman ${id}: its level is not that of the charms that give it`);
+  for (let s = 1; s <= 3; s++) {
+    const from = levels.filter((_, k) => [...sims[k].keys()].some(id => id % 4 === s));
+    if (from.length) ok(armor.talisman[talismans.pack([], s)].a === least(from), `the stand-in with ${s} slot(s): its level is not that of the charms that give such a talisman`);
+  }
   const decos = {};
   const nd = R.int(3, 6);
   for (let i = 0; i < nd; i++) {
@@ -257,6 +268,7 @@ const skill = name => {
   for (const t of Object.keys(DATA.skills.active)) for (const [pts, n] of DATA.skills.active[t]) if (n === name) return [Number(t), pts];
   throw new Error("no skill " + name);
 };
+const CHARMS = globalThis.SS_CHARMS;
 const REQUESTS = [
   { names: ["Attack Up (L)"], cls: 1 },
   { names: ["Attack Up (L)", "Sharpness +1"], cls: 1, weaponSlots: 1 },
@@ -268,6 +280,11 @@ const REQUESTS = [
   { names: ["Guard +2", "Attack Up (M)"], cls: 1, weaponSlots: 1, noNegative: true },
   { names: ["Attack Up (S)"], cls: 1, village: 0, port: 2 },
   { names: ["Attack Up (S)"], cls: 1, village: 4, port: 0 },
+  { names: ["Attack Up (S)"], cls: 1, village: 2, port: 1, talismans: "two" },
+  { names: ["Attack Up (S)"], cls: 1, village: 3, port: 0, talismans: "two" },
+  { names: ["Attack Up (M)", "Evasion +1"], cls: 1, village: 0, port: 4, talismans: "two" },
+  { names: ["Attack Up (M)", "Evasion +1"], cls: 1, village: 6, port: 0, talismans: "one" },
+  { names: ["Attack Up (L)", "Sharpness +1"], cls: 1, weaponSlots: 1, village: 10, port: 9, talismans: "two" },
   { names: ["Critical God"], cls: 1, weaponSlots: 3, talismans: "two" },
   { names: ["Attack Up (L)", "Evasion +2", "Sharpness +1", "Razor Sharp", "HG Earplugs"], cls: 1, weaponSlots: 3, talismans: "two" },
 ];
@@ -278,14 +295,21 @@ for (const req of ONLY === "1" ? [] : REQUESTS) {
     noNegative: !!req.noNegative, pins: {}, exclude: [], owned: null };
   const stats = {};
   const t0 = Date.now();
-  let n = 0;
+  let n = 0, nTal = 0;
   for (const r of SSGuard.checked(SSSearch.search(DATA, q, { limit: 300 }, stats), q, DATA, stats)) {
     if (!r) continue;
     n++;
     for (const [t, thr] of want) ok(r.check.treePoints[t] >= thr, `${req.names}: a shown set is short on ${DATA.skills.trees[t]}`);
+    const tp = r.build.pieces.talisman;
+    if (tp) {
+      nTal++;
+      ok(q.port >= parseInt(DATA.armor.talisman[tp.id].a[q.village], 13), `${req.names}: a shown talisman is above the quest level`);
+      ok(DATA.armor.talisman[tp.id].ch.some(n => q.port >= parseInt(CHARMS.a[CHARMS.names.indexOf(n)][q.village], 13)), `${req.names}: no charm of the quest level gives a shown talisman`);
+    }
   }
   ok(stats.dropped === 0, `${req.names}: the guard dropped ${stats.dropped}`);
-  console.log(`  ${req.names.join(" + ")}: ${n} shown${stats.capped ? " (capped)" : ""}, ${stats.combos} combinations, ${stats.rejected} rejected, ${stats.unresolved} unresolved, ${stats.nodes} nodes, ${Date.now() - t0} ms`);
+  if (req.village === 2 && req.port === 1) ok(nTal === 0, `${req.names}: a talisman shown before any charm can be got`);
+  console.log(`  ${req.names.join(" + ")}${req.village != null ? ` (Caravan ${q.village}, Gathering Hall ${q.port})` : ""}: ${n} shown, ${nTal} with a talisman${stats.capped ? " (capped)" : ""}, ${stats.combos} combinations, ${stats.rejected} rejected, ${stats.unresolved} unresolved, ${stats.nodes} nodes, ${Date.now() - t0} ms`);
 }
 
 // Extra skills: for a request, every other tree that some set can add to the

@@ -9,6 +9,15 @@ made-when (Caravan / Gathering Hall): every material sourced 1772; some material
 -- NOT READ FROM THE GAME --
 the limit on how many skills can be active at once (MAX_ACTIVE is set to 99, so it never applies)
 how likely each charm is to be found: the app orders talismans by the chance one appraisal of the best charm for them gives them
+Distorted and Graven Charms come from level 140 Guild Quests, which are not in the data: they are held to Gathering Hall G3
+
+-- the first level each charm is found at on one track alone (- = not on that track alone; Gathering Hall 8-10 = G1-G3) --
+Mystery Charm: Caravan 3, Gathering Hall 2
+Shining Charm: Caravan 6, Gathering Hall 4
+Timeworn Charm: Caravan 6, Gathering Hall 5
+Distorted Charm: Caravan -, Gathering Hall 10 (held: not in the data)
+Enduring Charm: Caravan 10, Gathering Hall 8
+Graven Charm: Caravan -, Gathering Hall 10 (held: not in the data)
 
 -- armor with no recipe in the bundle (35); searched at every quest level --
 High Metal Helm S

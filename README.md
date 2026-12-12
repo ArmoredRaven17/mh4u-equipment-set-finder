@@ -20,7 +20,9 @@ skill rows and slot chances). **Talismans** chooses which a search may use:
 - **2-Skill** every talisman;
 - **User** only the talismans you enter (Add a talisman), whatever they are.
 
-Slotted, 1-Skill and 2-Skill use only talismans a charm can give. Each armor combination is listed once, with the likeliest kind of talisman that completes it, or with none
+Slotted, 1-Skill and 2-Skill use only talismans a charm can give, and only charms that can be got at the quest
+levels chosen (`docs/data/charms.js`): a talisman is searched once any charm that can turn into it is available,
+and "likeliest" counts those charms alone. Your own talismans (User, or a pinned one) are used at any level. Each armor combination is listed once, with the likeliest kind of talisman that completes it, or with none
 when none is needed. Pin a talisman (Pin a piece, Talisman) to search with your own.
 
 ## Run
@@ -46,6 +48,9 @@ Plain JavaScript, no build step, served from `docs/`.
   decoration from the ROM bundle's quest, monster and gathering data by `scripts/ranks.mjs`. The assumptions are
   listed at the top of that file and in the build report. Materials with no source there (coins, tickets, shop,
   trade, Expedition and Guild Quest items) do not hold a piece back.
+- A charm's quest level is the first quest reward or gathering point it is listed at. Distorted and Graven Charms
+  come from level 140 Guild Quests, which are not in the data: they are held to Gathering Hall G3, whatever the
+  Caravan level.
 - Armor with no recipe in the ROM bundle (35 pieces) is given to the hunter another way: it is searched at every quest level and its materials show as N/A. Decorations with no recipe are left out (87).
 - Relic (excavated) armor and weapons are not part of the search.
 - No limit on the number of active skills has been read from the game; none is applied.

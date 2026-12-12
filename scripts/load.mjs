@@ -1,7 +1,7 @@
 // load.mjs — loads the browser scripts into Node for the tests.
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
-for (const f of ["data/skills.js", "data/armor.js", "data/decos.js", "data/talismans.js", "talismans.js", "engine.js", "search.js", "guard.js"])
+for (const f of ["data/skills.js", "data/armor.js", "data/decos.js", "data/talismans.js", "data/charms.js", "talismans.js", "engine.js", "search.js", "guard.js"])
   require("../docs/" + f);
 export const DATA = { armor: globalThis.SS_ARMOR, decos: globalThis.SS_DECOS, skills: globalThis.SS_SKILLS, talismans: globalThis.SS_TALISMANS };
 export const { SSEngine, SSSearch, SSGuard, SSTalisman } = globalThis;
